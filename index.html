@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 学习成长页 · 从入门到做出东西</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+  :root{
+    --ink:#14161a; --ink-2:#4b5158; --ink-3:#8a9099;
+    --bg:#f6f7fb; --card:#ffffff; --line:#e7e9ef;
+    --indigo:#4f46e5; --indigo-soft:#eef0ff;
+    --cyan:#0891b2; --cyan-soft:#e6f7fb;
+    --green:#15803d; --green-soft:#e9f8ef;
+    --amber:#b45309; --amber-soft:#fdf3e3;
+    --rose:#be123c; --rose-soft:#fdeef1;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--indigo);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+  /* ---------- 顶部导航 ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    background:rgba(246,247,251,.82);border-bottom:1px solid rgba(231,233,239,.9);
+  }
+  .nav-in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .brand{font-weight:900;font-size:15px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+  .brand i{width:22px;height:22px;border-radius:7px;display:inline-block;
+    background:linear-gradient(135deg,var(--indigo),var(--cyan));}
+  .nav-links{margin-left:auto;display:flex;gap:4px;font-size:13px}
+  .nav-links a{color:var(--ink-2);padding:6px 10px;border-radius:9px;font-weight:500}
+  .nav-links a:hover{background:#fff;text-decoration:none;color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:34px 0 10px}
+  .hero:before{
+    content:"";position:absolute;inset:-40% -20% auto -20%;height:420px;
+    background:
+      radial-gradient(48% 60% at 18% 20%,rgba(79,70,229,.16),transparent 62%),
+      radial-gradient(46% 58% at 82% 8%,rgba(8,145,178,.14),transparent 60%),
+      radial-gradient(40% 50% at 60% 70%,rgba(219,39,119,.07),transparent 65%);
+    filter:blur(4px);pointer-events:none;
+  }
+  .hero-in{position:relative}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--indigo);text-transform:uppercase;margin-bottom:10px}
+  h1{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(27px,7vw,40px);line-height:1.28;font-weight:700;margin:0 0 12px;letter-spacing:-.4px}
+  h1 em{font-style:normal;background:linear-gradient(120deg,var(--indigo),var(--cyan) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--ink-2);font-size:15px;max-width:620px;margin:0 0 22px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);min-width:104px}
+  .stat b{display:block;font-size:20px;line-height:1.2;font-weight:900;letter-spacing:-.5px}
+  .stat span{font-size:11.5px;color:var(--ink-3);font-weight:500}
+  .stat.accent b{color:var(--indigo)}
+
+  /* ---------- 区块标题 ---------- */
+  section{padding:30px 0 6px}
+  .sec-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px}
+  .sec-head h2{font-family:"Noto Serif SC",Georgia,serif;font-size:21px;margin:0;font-weight:700;letter-spacing:-.2px}
+  .sec-head p{margin:0;color:var(--ink-3);font-size:12.5px;padding-bottom:2px}
+  .sec-num{font-size:11px;font-weight:800;color:var(--indigo);background:var(--indigo-soft);border-radius:6px;padding:3px 7px;letter-spacing:.06em}
+
+  /* ---------- 方案切换 ---------- */
+  .plans{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+  @media(min-width:680px){.plans{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:679px){
+    .plans{display:flex;overflow-x:auto;gap:8px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+    .plans::-webkit-scrollbar{display:none}
+    .plan{flex:0 0 64%;scroll-snap-align:start;padding:12px}
+    .plan .pd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  }
+  .plan{
+    text-align:left;cursor:pointer;border-radius:16px;padding:14px;border:1.5px solid var(--line);
+    background:#fff;font-family:inherit;color:inherit;transition:.18s ease;box-shadow:var(--shadow);
+  }
+  .plan:hover{transform:translateY(-2px);border-color:#c9cbf5}
+  .plan[aria-selected="true"]{border-color:var(--indigo);background:linear-gradient(180deg,#fbfbff,#f4f4ff)}
+  .plan .pt{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:6px}
+  .plan .pt s{text-decoration:none;font-size:10px;font-weight:900;color:#fff;background:var(--indigo);border-radius:5px;padding:2px 5px;letter-spacing:.04em}
+  .plan .pd{font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.55}
+  .plan .pm{font-size:11px;color:var(--ink-3);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+  .plan .pm u{text-decoration:none;background:#f2f3f8;border-radius:5px;padding:1px 6px;color:var(--ink-2);font-weight:600}
+
+  /* ---------- 时间轴 ---------- */
+  .plan-summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .plan-summary h3{margin:0 0 6px;font-size:15px;font-weight:800}
+  .plan-summary p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .plan-summary .fit{display:inline-block;margin-top:10px;font-size:11.5px;background:var(--cyan-soft);color:var(--cyan);font-weight:700;border-radius:6px;padding:3px 8px}
+
+  .timeline{position:relative;padding-left:26px}
+  .timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:18px;width:2px;
+    background:linear-gradient(180deg,var(--indigo),#a5b4fc 60%,transparent)}
+  .stage{position:relative;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;box-shadow:var(--shadow)}
+  .stage:before{content:"";position:absolute;left:-24px;top:24px;width:12px;height:12px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--indigo);box-shadow:0 0 0 3px #fff}
+  .stage.done:before{background:var(--indigo)}
+  .stage-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .stage-week{font-size:10.5px;font-weight:800;color:var(--indigo);background:var(--indigo-soft);border-radius:5px;padding:2px 7px;letter-spacing:.04em}
+  .stage-title{font-weight:800;font-size:16px;letter-spacing:-.2px}
+  .stage-one{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+  .stage-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:680px){.stage-grid{grid-template-columns:1.25fr 1fr}}
+  .blk{background:#fafbfd;border:1px solid #eef0f5;border-radius:12px;padding:10px 12px}
+  .blk h4{margin:0 0 6px;font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.08em}
+  .blk ul{margin:0;padding-left:16px;font-size:13px;color:var(--ink-2)}
+  .blk ul li{margin:2px 0}
+  .blk ul li b{color:var(--ink);font-weight:700}
+  .output{font-size:12.5px;color:var(--ink-2);margin:10px 0 0;display:flex;gap:8px;align-items:flex-start}
+  .output i{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--green);background:var(--green-soft);border-radius:5px;padding:2px 6px;margin-top:2px}
+  .res{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .res a{font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+  .res a:hover{border-color:var(--indigo);color:var(--indigo);text-decoration:none}
+
+  /* ---------- 每日知识点 ---------- */
+  .daily-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .daily-bar .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .daily-bar .txt{font-size:12.5px;color:var(--ink-2)}
+  .bar{flex:1;min-width:120px;height:7px;border-radius:99px;background:#eef0f5;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--cyan));border-radius:99px;transition:width .3s ease}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;margin-top:10px;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-2);
+    background:#f2f3f8;border:1px solid transparent;border-radius:99px;padding:5px 11px;transition:.15s}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .chip:hover{background:#e9ebf3}
+  .chip[aria-pressed="true"]:hover{background:var(--ink)}
+
+  .day{margin-bottom:22px}
+  .day-head{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .day-head .d{font-weight:900;font-size:15px;letter-spacing:-.2px}
+  .day-head .b{font-size:10.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:5px;padding:2px 6px}
+  .day-head .n{font-size:11.5px;color:var(--ink-3);margin-left:auto}
+  .day-head .line{flex:1;height:1px;background:var(--line)}
+
+  .pt-card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;transition:.18s;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+  .pt-card:hover{border-color:#d9dce7}
+  .pt-card.read{background:#fcfcfd;border-color:#e2e6ee}
+  .pt-card.read .pt-title{color:var(--ink-3)}
+  .pt-main{display:flex;gap:11px;padding:13px 14px;cursor:pointer;align-items:flex-start}
+  .pt-no{flex:0 0 24px;height:24px;border-radius:8px;background:#f2f3f8;color:var(--ink-3);
+    font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .pt-card.read .pt-no{background:var(--green-soft);color:var(--green)}
+  .pt-body{flex:1;min-width:0}
+  .pt-title{font-weight:800;font-size:14.5px;line-height:1.5;letter-spacing:-.1px;margin-bottom:3px}
+  .pt-core{font-size:13px;color:var(--ink-2);line-height:1.65}
+  .lv{display:inline-block;font-size:10px;font-weight:800;border-radius:5px;padding:1.5px 6px;margin-right:6px;vertical-align:1px;letter-spacing:.04em}
+  .lv-认知{background:var(--indigo-soft);color:var(--indigo)}
+  .lv-概念{background:#f3ecff;color:#7c3aed}
+  .lv-实操{background:var(--green-soft);color:var(--green)}
+  .lv-避坑{background:var(--amber-soft);color:var(--amber)}
+  .pt-toggle{flex:0 0 auto;font-size:11px;color:var(--ink-3);margin-top:3px}
+  .pt-more{display:none;padding:0 14px 14px 49px;font-size:13px;color:var(--ink-2)}
+  .pt-card.open .pt-more{display:block}
+  .pt-card.open .pt-toggle{transform:rotate(180deg)}
+  .pt-more .how{background:#fafbfd;border-left:2.5px solid var(--indigo);border-radius:0 10px 10px 0;padding:9px 12px;margin-bottom:10px;line-height:1.7}
+  .pt-more .how b{color:var(--ink);font-weight:800}
+  .pt-more .src{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
+  .pt-more .src span{color:var(--ink-3)}
+  .pt-more .src a{font-weight:600}
+  .readbtn{font-family:inherit;cursor:pointer;font-size:11.5px;font-weight:700;border-radius:8px;padding:5px 10px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);margin-top:4px}
+  .readbtn:hover{border-color:var(--green);color:var(--green)}
+  .pt-card.read .readbtn{background:var(--green-soft);border-color:transparent;color:var(--green)}
+
+  .empty{background:#fff;border:1px dashed #d7dbe6;border-radius:14px;padding:22px;text-align:center;color:var(--ink-3);font-size:13px}
+
+  /* ---------- 主线进度 ---------- */
+  .mainline{margin-top:12px;padding-top:12px;border-top:1px dashed #e8ebf2}
+  .mainline .ml-top{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+  .mainline .ml-top b{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .mainline .ml-top em{font-style:normal;font-weight:800;color:var(--indigo)}
+  .mainline .ml-top span{margin-left:auto;color:var(--ink-3);font-size:11.5px}
+  .seg{display:flex;gap:3px;margin-top:8px}
+  .seg i{display:block;height:6px;border-radius:99px;background:#eceef4;transition:.2s}
+  .seg i.on{background:linear-gradient(90deg,var(--indigo),var(--cyan))}
+  .seg i.done{background:#c7cbf5}
+  .seg-lbl{display:flex;justify-content:space-between;font-size:10px;color:#b0b5bf;margin-top:5px;letter-spacing:.02em}
+  .st{display:inline-block;font-size:10px;font-weight:800;color:var(--cyan);background:var(--cyan-soft);border-radius:5px;padding:1.5px 6px;margin-right:6px;vertical-align:1px;letter-spacing:.03em}
+  .mainflag{font-size:10px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--cyan));border-radius:5px;padding:2px 5px;letter-spacing:.04em}
+
+  /* ---------- 自测题 ---------- */
+  .quiz{margin:0 0 11px}
+  .quiz .q-t{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.65;margin-bottom:8px}
+  .q-tag{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f59e0b,#e11d48);border-radius:5px;padding:1.5px 6px;margin-right:6px;vertical-align:1px}
+  .q-opts{display:grid;gap:6px}
+  .q-opt{font-family:inherit;text-align:left;cursor:pointer;font-size:12.5px;line-height:1.55;color:var(--ink-2);
+    background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;display:flex;gap:8px;align-items:flex-start;transition:.14s}
+  .q-opt:hover{border-color:#c9cbf5;background:#fbfbff}
+  .q-opt b{color:var(--ink-3);font-weight:800;flex:0 0 13px}
+  .q-opt.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .q-opt.ok b{color:var(--green)}
+  .q-opt.bad{border-color:#e11d48;background:var(--rose-soft);color:var(--rose)}
+  .q-opt.bad b{color:var(--rose)}
+  .q-opt.reveal{border-color:#a7c7b3;background:#f2fbf5}
+  .q-opt[disabled]{cursor:default}
+  .q-fb{display:none;margin-top:8px;font-size:12px;line-height:1.65;color:var(--ink-2);background:#f7f8fc;border-radius:9px;padding:8px 10px}
+  .q-fb.show{display:block}
+  .q-fb b{color:var(--ink)}
+  .q-again{background:none;border:0;color:var(--ink-3);font-size:11px;cursor:pointer;padding:0;margin-left:6px;text-decoration:underline;font-family:inherit}
+
+  /* ---------- 诊断面板 ---------- */
+  .diag{margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .diag h3{margin:0 0 3px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .diag h3 s{text-decoration:none;font-size:9.5px;font-weight:900;color:var(--indigo);background:var(--indigo-soft);border-radius:4px;padding:2px 5px;letter-spacing:.05em}
+  .diag .d-sub{font-size:11.5px;color:var(--ink-3);margin-bottom:11px}
+  .d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px}
+  @media(min-width:680px){.d-grid{grid-template-columns:repeat(6,1fr)}}
+  .d-cell{background:#fafbfd;border:1px solid #eef0f5;border-radius:10px;padding:7px 8px}
+  .d-cell .k{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+  .d-cell .v{font-size:13px;font-weight:900;margin-top:2px;letter-spacing:-.2px}
+  .d-cell .p{height:3px;border-radius:99px;background:#e7eaf1;margin-top:5px;overflow:hidden}
+  .d-cell .p i{display:block;height:100%;background:var(--indigo);border-radius:99px}
+  .d-cell.weak{background:var(--rose-soft);border-color:#f6d5dd}
+  .d-cell.weak .v{color:var(--rose)}
+  .d-cell.weak .p i{background:#e11d48}
+  .d-act{display:flex;gap:8px;flex-wrap:wrap}
+  .d-act button{font-family:inherit;font-size:11.5px;font-weight:700;border-radius:8px;padding:6px 11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+  .d-act button:hover{border-color:var(--indigo);color:var(--indigo)}
+  .d-act button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .d-act button.primary:hover{background:#2b2f36;color:#fff}
+  .d-tip{font-size:11px;color:var(--ink-3);margin-top:9px;line-height:1.6}
+  .d-out{display:none;margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.6;
+    background:#14161a;color:#c9d1d9;border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-all}
+  .d-out.show{display:block}
+
+  footer{margin:34px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.8}
+  footer b{color:var(--ink-2)}
+  .env{font-size:11px;color:#b0b5bf}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand"><i></i>AI 学习成长页</div>
+    <nav class="nav-links">
+      <a href="#plan">路线</a>
+      <a href="#daily">每日知识点</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-in">
+      <div class="eyebrow">Learning Roadmap · 2026</div>
+      <h1>从「会用 AI」到<em>「做出东西」</em></h1>
+      <p class="lede">主线已定为 <b>方案A · 应用先行</b>：22 周、六个阶段，每日 10 条知识点按 A1→A6 的顺序推进，每晚 23:00 自动追加并比对历史记录去重。你只需要每天挑一条用掉。</p>
+      <div class="stats">
+        <div class="stat accent"><b id="s-batch">0</b><span>已更新期数</span></div>
+        <div class="stat"><b id="s-points">0</b><span>知识点总数</span></div>
+        <div class="stat"><b id="s-read">0</b><span>我已读</span></div>
+        <div class="stat"><b id="s-acc">—</b><span>自测正确率</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 路线 ================= -->
+  <section id="plan">
+    <div class="sec-head"><span class="sec-num">01</span><h2>你的路线：方案 A</h2><p>B / C 保留为参考，随时可看</p></div>
+
+    <div class="plans" id="plans" role="tablist"></div>
+
+    <div class="plan-summary" id="planSummary"></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ================= 每日知识点 ================= -->
+  <section id="daily">
+    <div class="sec-head"><span class="sec-num">02</span><h2>每日 10 条知识点</h2><p>每晚 23:00 自动追加 · 自动去重</p></div>
+
+    <div class="daily-bar">
+      <div class="row">
+        <div class="txt"><b id="d-latest">—</b> · 共 <b id="d-count">0</b> 条，已读 <b id="d-read">0</b> 条</div>
+        <div class="bar"><i id="d-bar"></i></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="mainline" id="mainline"></div>
+    </div>
+
+    <div class="diag" id="diag"></div>
+
+    <div id="dailyList"></div>
+  </section>
+
+  <footer>
+    <p><b>更新机制</b>：每晚 23:00 自动生成 10 条知识点，写入页面顶部（最新在上），并同步登记到学习记录文件；生成前会比对全部历史条目与最近 7 天主题，重复主题会自动跳过。点开卡片可看「怎么用」和可核实的原始来源。</p>
+    <p><b>去重口径</b>：标题主题、核心知识点、来源链接三者任一命中即视为重复。</p>
+    <p><b>自测</b>：每条知识点配 1 道单选题，点一下即时判对错并给解析；答题记录存在本机，诊断面板按阶段统计正确率，低于 60% 会标红。</p>
+    <p><b>进度</b>：点「标记已读」与答题记录都存在本机浏览器，换设备不同步；把「诊断摘要」复制发我，会写进学习记录并影响后续生成。</p>
+    <p class="env">由 Doubao 生成与维护 · 学习内容每晚 23:00 自动扩充 · 当前版本：第 1 期</p>
+    <p class="env">来源标注：本页由 Doubao（豆包）设计并生成，内容与自动化任务均来自 Doubao 工作模式。</p>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   数据：路线方案
+   ========================================================= */
+var PLANS = {
+  A: {
+    key: "A", name: "应用先行", badge: "推荐",
+    desc: "先用起来，边做边补底层。8 周能做出第一个能用的东西。",
+    meta: ["约 22 周", "每周 6–8 h", "零基础可入"],
+    fit: "适合：非科班 / 产品 / 运营 / 想尽快做出可用作品",
+    summary: "先把 AI 变成你手上的工具，再逐步往下挖。这条路线刻意把「数学」和「从零训练模型」推迟甚至略过——2026 年的岗位里，会搭 RAG 和 Agent、会评测、能上线的人，比会手推反向传播的人更稀缺。",
+    stages: [
+      {
+        week: "第 1–2 周", title: "建立地图：它到底能做什么、不能做什么",
+        one: "先把「AI 万能」和「AI 没用」两个极端都拆掉。",
+        learn: [
+          "LLM 的本质：下一个 token 预测，不是数据库检索",
+          "一次对话的完整流水：分词 → 上下文 → 生成 → 计费",
+          "主流模型与产品的分工（对话 / 检索 / 编码 / 多模态）",
+          "能力边界：什么任务已经稳定可用，什么还在演示阶段"
+        ],
+        out: "一页「我的 AI 使用场景清单」：写 10 个你自己的真实任务，标注 AI 能代劳的比例和风险点。",
+        res: [
+          { n: "AI For Everyone", u: "https://www.deeplearning.ai/courses/ai-for-everyone/" },
+          { n: "提示词工程概览（Anthropic）", u: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" }
+        ]
+      },
+      {
+        week: "第 3–5 周", title: "提示词与个人工作流：把重复劳动模板化",
+        one: "目标不是「会聊天」，是「同一件事第二次只花 1/5 时间」。",
+        learn: [
+          "六件套：角色 / 任务 / 输入 / 约束 / 格式 / 例子",
+          "Few-shot：用 3–5 个样本定义边界，胜过一屏规则",
+          "思维链的最小形态：先列依据，再下结论",
+          "结构化输出：JSON Schema + 解析失败重试"
+        ],
+        out: "20 条自己的提示词模板库 + 一条跑通的自动化流程（如周报、会议纪要转任务）。",
+        res: [
+          { n: "OpenAI Cookbook", u: "https://cookbook.openai.com/" },
+          { n: "Google 提示词白皮书", u: "https://www.kaggle.com/whitepaper-prompt-engineering" }
+        ]
+      },
+      {
+        week: "第 6–9 周", title: "Python + API：从「对话」到「调用」",
+        one: "这一步是从使用者变成建造者的分界线。",
+        learn: [
+          "Python 够用的部分：变量 / 列表字典 / 函数 / 文件读写",
+          "调 SDK：请求、超时、限流、重试、错误码",
+          "环境变量管密钥，绝不写进前端代码",
+          "JSON 进出：模型返回的就是字符串，要自己解析"
+        ],
+        out: "一个命令行小工具，能用一条命令把一堆文本变成结构化结果（如把 20 份会议记录变成待办表）。",
+        res: [
+          { n: "CS50P（哈佛 Python 入门）", u: "https://cs50.harvard.edu/python/" },
+          { n: "OpenAI API 快速上手", u: "https://platform.openai.com/docs/quickstart" }
+        ]
+      },
+      {
+        week: "第 10–13 周", title: "RAG：让模型读你自己的资料",
+        one: "最有岗位需求的单项技能，值得在这里多花时间。",
+        learn: [
+          "切片策略：按语义切而不是按字数切",
+          "Embedding 与向量检索：为什么「相似」不等于「相关」",
+          "混合检索 + 重排（rerank）为什么几乎必备",
+          "引用与拒答：资料里没有就说没有"
+        ],
+        out: "一个「我的资料库问答」：50 份文档 + 20 条自测题，正确率 ≥80%，并能说清错误出在检索还是生成。",
+        res: [
+          { n: "RAG 原始论文", u: "https://arxiv.org/abs/2005.11401" },
+          { n: "Hugging Face LLM 课程", u: "https://huggingface.co/learn/llm-course" },
+          { n: "Contextual Retrieval", u: "https://www.anthropic.com/news/contextual-retrieval" }
+        ]
+      },
+      {
+        week: "第 14–17 周", title: "Agent 与工具调用：让它自己往下走",
+        one: "Agent 的风险不在「不够聪明」，在「停不下来」。",
+        learn: [
+          "Function calling 的完整闭环：定义 → 调用 → 回填结果",
+          "MCP：把工具接成标准插头",
+          "循环设计：最大步数、预算上限、破坏性操作人工确认",
+          "失败模式表：迷路 / 重复 / 幻觉调用 / 假成功"
+        ],
+        out: "一个三步 Agent（查资料 → 算价格 → 出报价单），跑 20 次，成功率 ≥80%，并画出它的失败模式。",
+        res: [
+          { n: "Building Effective Agents", u: "https://www.anthropic.com/engineering/building-effective-agents" },
+          { n: "Model Context Protocol", u: "https://modelcontextprotocol.io/" }
+        ]
+      },
+      {
+        week: "第 18–22 周", title: "上线与作品集：让别人真的能用",
+        one: "能跑在自己电脑上不算作品，别人能打开才算。",
+        learn: [
+          "FastAPI 包一层接口 + 简单前端",
+          "部署、域名、日志、成本与延迟的权衡",
+          "评测集：20 条固定问题，每次改动都跑一遍",
+          "README 写法：解决什么问题、怎么用、效果数字"
+        ],
+        out: "2 个公开可用的作品 + 1 篇复盘（含真实评测数字与踩坑）。",
+        res: [
+          { n: "FastAPI 文档", u: "https://fastapi.tiangolo.com/" },
+          { n: "DeepLearning.AI 短课程", u: "https://www.deeplearning.ai/short-courses/" }
+        ]
+      }
+    ]
+  },
+  B: {
+    key: "B", name: "工程纵深", badge: "求职",
+    desc: "补上软件工程与 ML 底子，往 AI 工程师岗位打。",
+    meta: ["约 26 周", "每周 10–12 h", "需基础编程"],
+    fit: "适合：有编程基础 / 想转 AI 工程师 / 要过技术面",
+    summary: "岗位面看重三件事：工程能力、评测与错误分析能力、能否把东西交付上线。这条路线在「应用先行」之上补了数据与机器学习、PyTorch、生产化，代价是周期更长、更枯燥。",
+    stages: [
+      {
+        week: "第 1–4 周", title: "工程地基：Python / Git / SQL / 调试",
+        one: "先把「写得住」练出来，后面才不返工。",
+        learn: [
+          "Python 工程写法：类型标注、虚拟环境、模块拆分",
+          "Git 分支与提交习惯，能读别人的 diff",
+          "SQL 与数据结构：90% 的 AI 工作其实是数据工作"
+        ],
+        out: "一个可复用的项目脚手架：配置、日志、测试、CI 跑通。",
+        res: [
+          { n: "CS50P", u: "https://cs50.harvard.edu/python/" },
+          { n: "Pro Git 中文版", u: "https://git-scm.com/book/zh/v2" }
+        ]
+      },
+      {
+        week: "第 5–9 周", title: "数据与机器学习：评估比模型重要",
+        one: "最容易被跳过、也最值钱的一块：怎么知道模型错了。",
+        learn: [
+          "pandas 与数据清洗，特征泄漏的常见形态",
+          "训练/验证/测试划分，过拟合与基线对比",
+          "precision / recall / F1 的适用场景",
+          "scikit-learn 跑通一个完整基线"
+        ],
+        out: "一个分类项目 + 一份诚实的评估报告（含基线与错误分析）。",
+        res: [
+          { n: "Google ML 速成课", u: "https://developers.google.com/machine-learning/crash-course" },
+          { n: "scikit-learn 用户指南", u: "https://scikit-learn.org/stable/user_guide.html" }
+        ]
+      },
+      {
+        week: "第 10–15 周", title: "深度学习与 Transformer：知道黑箱里有什么",
+        one: "不用能手推公式，但要能解释注意力在算什么。",
+        learn: [
+          "反向传播的直觉 + PyTorch 训练循环",
+          "Attention 与位置编码，为什么长文本会「忘」",
+          "预训练 / 微调 / 提示 三者的成本对比",
+          "LoRA 等参数高效微调的适用边界"
+        ],
+        out: "用 PyTorch 从零训练一个小模型，再对它做一次 LoRA 微调，两者效果对比。",
+        res: [
+          { n: "Karpathy: Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html" },
+          { n: "The Illustrated Transformer", u: "https://jalammar.github.io/illustrated-transformer/" },
+          { n: "Attention Is All You Need", u: "https://arxiv.org/abs/1706.03762" }
+        ]
+      },
+      {
+        week: "第 16–21 周", title: "LLM 工程：RAG / Agent / 评测",
+        one: "这是岗位市场的主体，也是最能体现水平的地方。",
+        learn: [
+          "检索全链路：切片、混合检索、重排、上下文压缩",
+          "Agent 编排：状态机 vs 自由循环，各自的失控方式",
+          "评测体系：离线评测集、LLM-as-judge 的偏差、人工抽检",
+          "可观测性：把每次调用的输入输出落盘"
+        ],
+        out: "一个带评测集和日志的 RAG + Agent 应用，能报出「改动前后准确率变化」。",
+        res: [
+          { n: "Hugging Face Agents 课程", u: "https://huggingface.co/learn/agents-course" },
+          { n: "LangGraph 文档", u: "https://langchain-ai.github.io/langgraph/" }
+        ]
+      },
+      {
+        week: "第 22–26 周", title: "生产化：部署、成本、延迟、安全",
+        one: "面试里最容易被问倒的部分：上线以后怎么办。",
+        learn: [
+          "FastAPI + Docker 部署，流式输出与超时处理",
+          "缓存、批处理、模型分级路由降本",
+          "提示注入与越权：不可信输入不能直接进系统提示",
+          "灰度与回滚：模型换了怎么验证没变差"
+        ],
+        out: "一个真实可访问的服务 + 成本/延迟看板 + 一份安全自查清单。",
+        res: [
+          { n: "Docker 入门", u: "https://docs.docker.com/get-started/" },
+          { n: "OWASP LLM Top 10", u: "https://owasp.org/www-project-top-10-for-large-language-model-applications/" }
+        ]
+      }
+    ]
+  },
+  C: {
+    key: "C", name: "原理优先", badge: "研究向",
+    desc: "从数学和论文入手，追求「知道为什么」。",
+    meta: ["30 周以上", "每周 10 h+", "数学不排斥"],
+    fit: "适合：想做算法/研究 / 要读论文 / 喜欢推导",
+    summary: "这条路线的产物不是应用，而是「能读论文、能复现、能判断一篇新论文值不值得信」的能力。慢，但一旦建成，学新东西的速度会明显快于前两条。",
+    stages: [
+      {
+        week: "第 1–8 周", title: "数学：只学到「能看懂公式在说什么」",
+        one: "目标是直觉，不是考试。按需深挖，别在这里卡死。",
+        learn: [
+          "线性代数：向量、矩阵乘、特征值（3Blue1Brown 视觉版）",
+          "概率与统计：分布、期望、条件概率、贝叶斯",
+          "微积分：导数与梯度下降的几何含义"
+        ],
+        out: "一份「公式翻译本」：把常见论文里的符号逐个翻译成人话。",
+        res: [
+          { n: "Essence of Linear Algebra", u: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" },
+          { n: "StatQuest 统计", u: "https://www.youtube.com/@statquest" }
+        ]
+      },
+      {
+        week: "第 9–14 周", title: "从零实现：手写一遍神经网络",
+        one: "写过一次反向传播，看论文的心态会完全不同。",
+        learn: [
+          "感知机 → 多层网络 → 反向传播手写实现",
+          "损失函数与优化器的选择逻辑",
+          "过拟合、正则化、初始化的实际影响"
+        ],
+        out: "不借助框架实现一个能训练的小网络，并解释每一行梯度。",
+        res: [
+          { n: "Karpathy: Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html" },
+          { n: "fast.ai Practical DL", u: "https://course.fast.ai/" }
+        ]
+      },
+      {
+        week: "第 15–20 周", title: "Transformer 精读：把论文读成代码",
+        one: "目标是把一张架构图逐行落成可运行的实现。",
+        learn: [
+          "Self-attention 的 QKV 到底在算什么",
+          "位置编码、残差、LayerNorm 各自解决什么问题",
+          "GPT 系列：decoder-only 为什么赢了",
+          "Scaling law 的经验结论与它的边界"
+        ],
+        out: "一个从零实现的 mini-GPT，能在小语料上生成连贯文本。",
+        res: [
+          { n: "Attention Is All You Need", u: "https://arxiv.org/abs/1706.03762" },
+          { n: "The Annotated Transformer", u: "https://nlp.seas.harvard.edu/annotated-transformer/" }
+        ]
+      },
+      {
+        week: "第 21–26 周", title: "训练、微调与对齐",
+        one: "从「能用模型」到「能改模型」。",
+        learn: [
+          "预训练数据配比与清洗的实际影响",
+          "SFT / LoRA / 蒸馏的取舍",
+          "RLHF 与 DPO 的直觉差异",
+          "评测：benchmark 污染与自建评测集"
+        ],
+        out: "一次完整微调实验 + 一份「它变好了还是只是变了」的评估。",
+        res: [
+          { n: "Hugging Face LLM 课程", u: "https://huggingface.co/learn/llm-course" },
+          { n: "Lilian Weng 博客", u: "https://lilianweng.github.io/" }
+        ]
+      },
+      {
+        week: "第 27 周起", title: "复现与前沿：建立自己的判断",
+        one: "能复现一篇，比读完十篇更有用。",
+        learn: [
+          "挑一篇有开源代码的论文做最小复现",
+          "读 arXiv 的日更节奏与筛选方法",
+          "写技术笔记：结论、证据、局限"
+        ],
+        out: "1 篇复现报告 + 一个持续更新的论文笔记库。",
+        res: [
+          { n: "Papers with Code", u: "https://paperswithcode.com/" },
+          { n: "arXiv cs.CL", u: "https://arxiv.org/list/cs.CL/recent" }
+        ]
+      }
+    ]
+  }
+};
+
+/* =========================================================
+   数据：每日知识点（自动追加区，最新在前）
+   ========================================================= */
+var DAILY_BATCHES = [
+  {
+    date: "2026-12-28",
+    batch: 1,
+    points: [
+      {
+        lv: "概念",
+        st: "A1",
+        t: "Token 是模型的计费单位，不是「字」",
+        core: "模型按 token 切分文本：中文约 1 个字 = 1~2 token，英文约 1 个词 = 1.3 token。上下文上限、费用、速度都按 token 算。",
+        how: "<b>怎么用：</b>把你一段 800 字的真实需求丢进分词工具数一次 token，再乘所用模型单价——你会立刻知道「让 AI 读完一整份财报」到底花多少钱，以及哪些长任务其实该先摘要。",
+        srcN: "OpenAI Cookbook · 如何用 tiktoken 数 token",
+        src: "https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken"
+      },
+      {
+        lv: "认知",
+        st: "A1",
+        t: "上下文窗口是「工作记忆」，不是硬盘",
+        core: "模型一次只能看到窗口内的内容，超了就被截断；即使不超，放在中间的信息也最容易被忽略——这就是「迷失在中间」（Lost in the Middle）。",
+        how: "<b>怎么用：</b>关键指令和关键资料放开头和结尾，中间放次要内容；长文档先压成「要点清单」再喂，比整篇塞进去稳得多。",
+        srcN: "论文 · Lost in the Middle (2023)",
+        src: "https://arxiv.org/abs/2307.03172"
+      },
+      {
+        lv: "实操",
+        st: "A2",
+        t: "提示词六件套：角色 / 任务 / 输入 / 约束 / 格式 / 例子",
+        core: "模糊的提示词等于把隐性标准交给模型去猜，猜错就返工。把要求写成显性约束，输出质量会立刻上一个台阶。",
+        how: "<b>怎么用：</b>按这个顺序写模板——你是〈角色〉；任务是〈一句话〉；输入是〈资料〉；必须遵守〈约束〉；输出为〈格式〉；示例〈一个好例子〉。先写约束，再定格式，最后补例子。",
+        srcN: "Anthropic · 提示词工程概览",
+        src: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        lv: "概念",
+        st: "A2",
+        t: "temperature 调的是随机性，不是聪明程度",
+        core: "温度低更确定、更保守；温度高更多样、更容易跑偏。它不改变模型「知道什么」，只改变它选词的胆量。",
+        how: "<b>怎么用：</b>抽取、分类、写代码用 0~0.3；起名、写文案用 0.7~1.0。temperature 和 top_p 一般只调其中一个，同时调容易失去手感。",
+        srcN: "Hugging Face · 生成策略文档",
+        src: "https://huggingface.co/docs/transformers/main/en/generation_strategies"
+      },
+      {
+        lv: "实操",
+        st: "A2",
+        t: "零样本搞不定，就先给 3 个例子",
+        core: "Few-shot 的本质是用样本定义边界。3~5 个覆盖正例、反例、边界例的样本，通常胜过一屏规则描述。",
+        how: "<b>怎么用：</b>故意放一个「看着像、其实不该选」的负例，模型的误判率会明显下降；例子的顺序也会影响结果，把最接近目标的那条放最后。",
+        srcN: "Google 提示词白皮书",
+        src: "https://www.kaggle.com/whitepaper-prompt-engineering"
+      },
+      {
+        lv: "实操",
+        st: "A2",
+        t: "让它先想再答：思维链的最小形态",
+        core: "直接要结论，模型容易「先给答案再找理由」；要求先列依据再下结论，推理类任务的准确率会明显提高。",
+        how: "<b>怎么用：</b>加一句「先列出你判断所依据的 3 条事实，再给结论」；还顽固就固定成「结论 / 依据 / 不确定项」三段式输出。",
+        srcN: "论文 · Chain-of-Thought (2022)",
+        src: "https://arxiv.org/abs/2201.11903"
+      },
+      {
+        lv: "实操",
+        st: "A3",
+        t: "输出格式要钉死，不能只用嘴约定",
+        core: "「请返回 JSON」是请求，不是保证。要进程序，就得用 JSON Schema 或结构化输出约束，再配解析失败重试。",
+        how: "<b>怎么用：</b>定义 schema → 生成 → 解析失败就把报错信息回灌重试（最多 2 次）→ 仍失败降级成人工确认，别让脏数据流进下游。",
+        srcN: "OpenAI · 结构化输出指南",
+        src: "https://platform.openai.com/docs/guides/structured-outputs"
+      },
+      {
+        lv: "认知",
+        st: "A2",
+        t: "幻觉的根因，是它「必须给出答案」",
+        core: "模型在做下一个 token 预测，没有「我不知道」这个默认出口。你越逼它给确定答案，它越会编得像真的。",
+        how: "<b>怎么用：</b>两条硬规则——允许拒答（「资料中没有就回答『未提及』」），要求引用（每个结论标出所依据的段落编号）。",
+        srcN: "论文 · RAG 与知识溯源 (2020)",
+        src: "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        lv: "概念",
+        st: "A4",
+        t: "RAG 是开卷考试：先检索，再作答",
+        core: "RAG 把「记住」换成「查得到」：切片 → 向量化 → 召回 → 重排 → 拼进上下文 → 生成并引用。",
+        how: "<b>怎么用：</b>评估要拆两段看——检索命中率（该段落有没有被召回）和生成忠实度（有没有照抄资料）。错在检索就别改提示词，改切片和重排。",
+        srcN: "Anthropic · Contextual Retrieval",
+        src: "https://www.anthropic.com/news/contextual-retrieval"
+      },
+      {
+        lv: "概念",
+        st: "A5",
+        t: "Agent 不是更长的提示词，而是「循环 + 工具 + 停止条件」",
+        core: "Agent 是模型在循环里决定下一步调哪个工具，直到达成目标或触发停止条件。真正的风险都在「停不下来」和「乱调工具」。",
+        how: "<b>怎么用：</b>给每个工具写清参数与副作用；给循环设最大步数、预算上限；删除、付款、发消息这类破坏性操作必须人工确认。",
+        srcN: "Anthropic · Building Effective Agents",
+        src: "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   数据：每题一道自测（key = date#batch#index）
+   ========================================================= */
+var QUIZ = {
+  "2026-12-28#1#0": {
+    s: "同样一段 800 字的中文材料，下面哪项才会直接影响你的调用成本？",
+    o: ["字数越多越贵", "段落数越多越贵", "token 数越多越贵", "标点数越多越贵"],
+    a: 2,
+    e: "成本、上下文上限、生成速度都按 token 计。中文 1 个字常被切成 1~2 个 token，所以「字数」只是近似，真正结算的是 token。"
+  },
+  "2026-12-28#1#1": {
+    s: "把一份 3 万字的需求文档整篇塞进上下文，最可能发生什么？",
+    o: ["模型自动做全文摘要", "中间段落最容易被忽略", "模型直接拒绝回答", "费用和精度都不受影响"],
+    a: 1,
+    e: "这是「迷失在中间」（Lost in the Middle）：位于长上下文中间位置的信息，被模型用到的概率最低。关键内容放开头或结尾更稳。"
+  },
+  "2026-12-28#1#2": {
+    s: "模型输出总是「格式不对、要返工」，最该先补六件套里的哪一件？",
+    o: ["角色设定", "示例数量", "输出格式与约束", "礼貌用语"],
+    a: 2,
+    e: "格式问题优先用「格式 + 约束」解决：指定字段、顺序、长度、禁止项。补角色对格式几乎没用，加例子是第二步。"
+  },
+  "2026-12-28#1#3": {
+    s: "要从 20 份合同里抽取甲方名称，temperature 应该怎么设？",
+    o: ["0~0.3，求稳定可复现", "0.9，让模型更聪明", "1.5，提高准确率", "随便设，与准确率无关"],
+    a: 0,
+    e: "抽取、分类、写代码这类有唯一正确答案的任务要低温；高温只增加多样性，不增加「知识」。"
+  },
+  "2026-12-28#1#4": {
+    s: "给 few-shot 选例子，哪种组合最有效？",
+    o: ["全部用最典型的正例", "例子越多越好，20 个起", "只给一个最长的例子", "正例 + 反例 + 边界例各一个"],
+    a: 3,
+    e: "样本的作用是「划边界」，不是「给模板」。一个「看着像、其实不该选」的负例，往往比三个正例更能降低误判。"
+  },
+  "2026-12-28#1#5": {
+    s: "数学应用题总算错，加下面哪句最可能改善？",
+    o: ["请仔细一点，不要算错", "先列已知条件与解题步骤，再给答案", "你是数学专家，请尽情发挥", "请给出三个不同的答案"],
+    a: 1,
+    e: "这是思维链的最小形态：把「先推理再结论」写进要求。提醒「仔细」只是情绪，不改变生成路径。"
+  },
+  "2026-12-28#1#6": {
+    s: "要把模型输出接进程序，哪种做法最稳？",
+    o: ["口头要求「请返回 JSON」", "让它用 Markdown 表格输出", "先解释再输出，越长越好", "用 JSON Schema 约束 + 解析失败重试"],
+    a: 3,
+    e: "「请返回 JSON」是请求不是保证。schema 约束能显著提高结构合规率，再配失败回灌重试，才够程序用。"
+  },
+  "2026-12-28#1#7": {
+    s: "降低幻觉，下面哪组做法最有效？",
+    o: ["允许回答「未提及」+ 要求标注来源", "提高 temperature 增加多样性", "让回答更长更详细", "换成更贵的模型"],
+    a: 0,
+    e: "给出「不知道」的合法出口 + 强制引用，是最便宜的两条。只换更贵的模型，幻觉会变少但不会消失，且成本上升。"
+  },
+  "2026-12-28#1#8": {
+    s: "你的资料库问答答错了，第一步该查什么？",
+    o: ["换一个更大的模型", "把提示词写得更长", "该段落有没有被检索召回", "把 temperature 调到 0"],
+    a: 2,
+    e: "RAG 的错分两段：检索没召回（改切片、混合检索、重排）和生成了但没照抄（改提示、加引用）。错在检索时改提示词是白费力气。"
+  },
+  "2026-12-28#1#9": {
+    s: "做一个能自己调工具的 Agent，最该先设计的是什么？",
+    o: ["更华丽的提示词模板", "最大步数 + 破坏性操作人工确认", "尽可能多地接入工具", "更高的 temperature 增加灵活性"],
+    a: 1,
+    e: "Agent 的失败模式主要是「停不下来」和「乱调工具」。先设预算上限、步数上限、危险动作确认点，再谈能力。"
+  }
+};
+
+/* =========================================================
+   渲染：路线
+   ========================================================= */
+var planKey = localStorage.getItem("ai_learn_plan") || "A";
+
+/* 方案A 主线：阶段划分（周数用于进度条宽度与当前周判断） */
+var STAGES_A = [
+  { k:"A1", n:"建立地图", w:2, wk:"第 1–2 周" },
+  { k:"A2", n:"提示词与工作流", w:3, wk:"第 3–5 周" },
+  { k:"A3", n:"Python + API", w:4, wk:"第 6–9 周" },
+  { k:"A4", n:"RAG", w:4, wk:"第 10–13 周" },
+  { k:"A5", n:"Agent 与工具调用", w:4, wk:"第 14–17 周" },
+  { k:"A6", n:"上线与作品集", w:5, wk:"第 18–22 周" }
+];
+var START_DATE = "2026-12-28";
+
+function stageInfo(k){
+  for(var i=0;i<STAGES_A.length;i++){ if(STAGES_A[i].k===k) return STAGES_A[i]; }
+  return null;
+}
+function weekNow(){
+  var s = new Date(START_DATE+"T00:00:00"), n = new Date();
+  var d = Math.floor((n - s)/86400000);
+  if(d < 0) d = 0;
+  return Math.min(Math.floor(d/7)+1, 22);
+}
+function stageNow(){
+  var w = weekNow(), acc = 0;
+  for(var i=0;i<STAGES_A.length;i++){
+    acc += STAGES_A[i].w;
+    if(w <= acc) return STAGES_A[i];
+  }
+  return STAGES_A[STAGES_A.length-1];
+}
+function renderMainline(){
+  var box = document.getElementById("mainline");
+  if(!box) return;
+  var cur = stageNow(), w = weekNow();
+  var segs = STAGES_A.map(function(s){
+    var cls = s.k === cur.k ? "on" : "";
+    return '<i class="'+cls+'" style="flex:'+s.w+'" title="'+s.k+' '+s.n+' · '+s.wk+'"></i>';
+  }).join("");
+  box.innerHTML = '<div class="ml-top"><b>主线：方案A · 应用先行</b>'
+    + '<em>'+cur.k+' '+cur.n+'</em>'
+    + '<span>第 '+w+' / 22 周 · 当前阶段 '+cur.wk+'</span></div>'
+    + '<div class="seg">'+segs+'</div>'
+    + '<div class="seg-lbl"><span>第 1 周</span><span>第 22 周</span></div>';
+}
+
+function renderPlans(){
+  var box = document.getElementById("plans");
+  var html = "";
+  ["A","B","C"].forEach(function(k){
+    var p = PLANS[k];
+    html += '<button class="plan" role="tab" data-k="'+k+'" aria-selected="'+(k===planKey)+'">'
+      + '<div class="pt">'+p.name+'<s>'+p.badge+'</s>'+(k==="A"?'<span class="mainflag">主线</span>':'')+'</div>'
+      + '<div class="pd">'+p.desc+'</div>'
+      + '<div class="pm">'+p.meta.map(function(m){return '<u>'+m+'</u>';}).join('')+'</div>'
+      + '</button>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll(".plan").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      planKey = btn.dataset.k;
+      localStorage.setItem("ai_learn_plan", planKey);
+      renderPlans(); renderTimeline();
+    });
+  });
+}
+
+function renderTimeline(){
+  var p = PLANS[planKey];
+  document.getElementById("planSummary").innerHTML =
+    '<h3>方案 '+p.key+' · '+p.name+'</h3><p>'+p.summary+'</p><span class="fit">'+p.fit+'</span>';
+
+  var html = "";
+  p.stages.forEach(function(s,i){
+    html += '<article class="stage">'
+      + '<div class="stage-top"><span class="stage-week">'+s.week+'</span><span class="stage-title">'+s.title+'</span></div>'
+      + '<p class="stage-one">'+s.one+'</p>'
+      + '<div class="stage-grid">'
+      +   '<div class="blk"><h4>学什么</h4><ul>'+s.learn.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'
+      +   '<div class="blk"><h4>这一关怎么算过</h4><ul><li>能独立复述核心机制</li><li>产出物能给别人演示</li><li>能说出 2 个失败案例</li></ul></div>'
+      + '</div>'
+      + '<p class="output"><i>产出</i><span>'+s.out+'</span></p>'
+      + '<div class="res">'+s.res.map(function(r){return '<a href="'+r.u+'" target="_blank" rel="noopener">'+r.n+' ↗</a>';}).join('')+'</div>'
+      + '</article>';
+  });
+  document.getElementById("timeline").innerHTML = html;
+}
+
+/* =========================================================
+   渲染：每日知识点
+   ========================================================= */
+var readSet = {};
+try { readSet = JSON.parse(localStorage.getItem("ai_learn_read") || "{}") || {}; } catch(e){ readSet = {}; }
+var quizSet = {};
+try { quizSet = JSON.parse(localStorage.getItem("ai_learn_quiz") || "{}") || {}; } catch(e){ quizSet = {}; }
+var filterLv = "全部";
+var openSet = {};
+
+function renderQuiz(id, p){
+  var q = QUIZ[id] || (p && p.q);
+  if(!q) return "";
+  var rec = quizSet[id];
+  var opts = q.o.map(function(t,i){
+    var cls = "";
+    if(rec){
+      if(i === rec.p && rec.ok) cls = "ok";
+      else if(i === rec.p && !rec.ok) cls = "bad";
+      else if(i === q.a && !rec.ok) cls = "reveal";
+    }
+    return '<button class="q-opt '+cls+'" data-qi="'+id+'" data-oi="'+i+'"'+(rec?' disabled':'')+'><b>'
+      + String.fromCharCode(65+i) + '</b><span>'+t+'</span></button>';
+  }).join("");
+  var fb = rec
+    ? '<div class="q-fb show">' + (rec.ok ? '<b>答对了。</b>' : '<b>没答对，正确答案是 '+String.fromCharCode(65+q.a)+'。</b>') + q.e
+      + '<button class="q-again" data-again="'+id+'">重做这题</button></div>'
+    : '<div class="q-fb"></div>';
+  return '<div class="quiz">'
+    + '<div class="q-t"><span class="q-tag">自测</span>'+q.s+'</div>'
+    + '<div class="q-opts">'+opts+'</div>'
+    + fb + '</div>';
+}
+
+function quizStats(){
+  var by = {}, answered = 0, correct = 0, wrong = [];
+  var pts = allPoints();
+  pts.forEach(function(x){
+    var st = (x.p && x.p.st) || "A1";
+    if(!by[st]) by[st] = { a:0, c:0, t:0 };
+    by[st].t++;
+    var rec = quizSet[x.id];
+    if(rec){
+      answered++; by[st].a++;
+      if(rec.ok){ correct++; by[st].c++; } else { wrong.push(x.id); }
+    }
+  });
+  return { by:by, answered:answered, correct:correct, wrong:wrong, total:pts.length };
+}
+
+function buildDigest(){
+  var s = quizStats(), by = {};
+  STAGES_A.forEach(function(st){
+    var d = s.by[st.k];
+    if(d) by[st.k] = d.c + "/" + d.a;
+  });
+  return JSON.stringify({
+    v: 1, plan: "A", date: new Date().toISOString().slice(0,10),
+    answered: s.answered, correct: s.correct, total: s.total,
+    byStage: by, wrong: s.wrong
+  }, null, 1);
+}
+
+function renderDiag(){
+  var box = document.getElementById("diag");
+  if(!box) return;
+  var s = quizStats();
+  var acc = s.answered ? Math.round(s.correct / s.answered * 100) : null;
+  var accEl = document.getElementById("s-acc");
+  if(accEl) accEl.textContent = (acc === null ? "—" : acc + "%");
+  var latest = DAILY_BATCHES[0];
+  var dayCount = latest ? latest.points.length : 0;
+
+  var cells = STAGES_A.map(function(st){
+    var d = s.by[st.k] || { a:0, c:0, t:0 };
+    var pct = d.a ? Math.round(d.c / d.a * 100) : null;
+    var weak = pct !== null && pct < 60;
+    return '<div class="d-cell' + (weak ? ' weak' : '') + '">'
+      + '<div class="k">' + st.k + ' ' + st.n + '</div>'
+      + '<div class="v">' + (pct === null ? '—' : pct + '%') + '</div>'
+      + '<div class="p"><i style="width:' + (pct === null ? 0 : pct) + '%"></i></div>'
+      + '</div>';
+  }).join("");
+
+  box.innerHTML = '<h3>自测诊断 <s>决定下一批知识点</s></h3>'
+    + '<div class="d-sub">已答 ' + s.answered + ' / ' + s.total + ' 题'
+      + (acc === null ? '' : '，正确率 ' + acc + '%')
+      + '。低于 60% 的阶段标红，之后每晚的 10 条会加权重出该阶段的坑。</div>'
+    + '<div class="d-grid">' + cells + '</div>'
+    + '<div class="d-act">'
+    +   '<button class="primary" id="dCopy">复制诊断摘要</button>'
+    +   '<button id="dClear">清空答题记录</button>'
+    + '</div>'
+    + '<div class="d-out" id="dOut"></div>'
+    + '<div class="d-tip">答题记录存在本机浏览器。把摘要复制发我，我会写进学习记录；每晚生成前会先看它——弱项阶段优先出题、已掌握的主题降权。</div>';
+
+  document.getElementById("dClear").addEventListener("click", function(){
+    if(!window.confirm("清空本机全部答题记录？")) return;
+    quizSet = {};
+    localStorage.setItem("ai_learn_quiz", "{}");
+    renderDiag(); renderDaily();
+  });
+  document.getElementById("dCopy").addEventListener("click", function(){
+    var payload = buildDigest();
+    var out = document.getElementById("dOut");
+    out.textContent = payload;
+    out.classList.add("show");
+    var btn = this;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(payload).then(function(){
+        btn.textContent = "已复制 ✓";
+        setTimeout(function(){ btn.textContent = "复制诊断摘要"; }, 1800);
+      }).catch(function(){ btn.textContent = "已生成，长按复制"; });
+    } else {
+      btn.textContent = "已生成，长按复制";
+    }
+  });
+}
+
+function allPoints(){
+  var arr = [];
+  DAILY_BATCHES.forEach(function(b){
+    b.points.forEach(function(p,i){
+      arr.push({ b:b, p:p, id:b.date+"#"+b.batch+"#"+i });
+    });
+  });
+  return arr;
+}
+
+function renderStats(){
+  var pts = allPoints();
+  var read = pts.filter(function(x){ return readSet[x.id]; }).length;
+  document.getElementById("s-batch").textContent = DAILY_BATCHES.length;
+  document.getElementById("s-points").textContent = pts.length;
+  document.getElementById("s-read").textContent = read;
+  var latest = DAILY_BATCHES[0];
+  document.getElementById("d-latest").textContent = latest ? (latest.date + " · 第 " + latest.batch + " 期") : "等待今晚 23:00 更新";
+  document.getElementById("d-count").textContent = pts.length;
+  document.getElementById("d-read").textContent = read;
+  document.getElementById("d-bar").style.width = pts.length ? (read/pts.length*100).toFixed(1)+"%" : "0%";
+}
+
+function renderChips(){
+  var box = document.getElementById("chips");
+  var lvs = ["全部","认知","概念","实操","避坑"];
+  box.innerHTML = lvs.map(function(l){
+    return '<button class="chip" data-lv="'+l+'" aria-pressed="'+(l===filterLv)+'">'+l+'</button>';
+  }).join('');
+  box.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      filterLv = c.dataset.lv; renderChips(); renderDaily();
+    });
+  });
+}
+
+function renderDaily(){
+  var box = document.getElementById("dailyList");
+  if(!DAILY_BATCHES.length){
+    box.innerHTML = '<div class="empty">还没有知识点。今晚 23:00 会自动生成第一批 10 条。</div>';
+    return;
+  }
+  var html = "";
+  DAILY_BATCHES.forEach(function(b){
+    var items = b.points.map(function(p,i){ return {p:p, i:i, id:b.date+"#"+b.batch+"#"+i}; })
+      .filter(function(x){ return filterLv==="全部" || x.p.lv===filterLv; });
+    if(!items.length) return;
+    html += '<div class="day">'
+      + '<div class="day-head"><span class="d">'+b.date+'</span><span class="b">第 '+b.batch+' 期</span>'
+      + '<span class="line"></span><span class="n">'+items.length+' 条</span></div>';
+    items.forEach(function(x){
+      var p = x.p, isRead = !!readSet[x.id];
+      html += '<article class="pt-card'+(isRead?' read':'')+(openSet[x.id]?' open':'')+'" data-id="'+x.id+'">'
+        + '<div class="pt-main">'
+        +   '<div class="pt-no">'+(x.i+1)+'</div>'
+        +   '<div class="pt-body">'
+        +     '<div class="pt-title">'
+        +       (p.st && stageInfo(p.st) ? '<span class="st" title="'+p.st+' '+stageInfo(p.st).n+' · '+stageInfo(p.st).wk+'">'+p.st+'</span>' : '')
+        +       '<span class="lv lv-'+p.lv+'">'+p.lv+'</span>'+p.t+'</div>'
+        +     '<div class="pt-core">'+p.core+'</div>'
+        +   '</div>'
+        +   '<div class="pt-toggle">▾</div>'
+        + '</div>'
+        + '<div class="pt-more">'
+        +   '<div class="how">'+p.how+'</div>'
+        +   renderQuiz(x.id, p)
+        +   '<div class="src"><span>来源</span><a href="'+p.src+'" target="_blank" rel="noopener">'+p.srcN+' ↗</a></div>'
+        +   '<button class="readbtn" data-read="'+x.id+'">'+(isRead?'✓ 已读':'标记已读')+'</button>'
+        + '</div>'
+        + '</article>';
+    });
+    html += '</div>';
+  });
+  box.innerHTML = html;
+
+  box.querySelectorAll(".pt-main").forEach(function(el){
+    el.addEventListener("click", function(){
+      var card = el.parentElement, id = card.dataset.id;
+      card.classList.toggle("open");
+      if(card.classList.contains("open")) openSet[id] = 1; else delete openSet[id];
+    });
+  });
+  box.querySelectorAll(".readbtn").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var id = btn.dataset.read;
+      if(readSet[id]) delete readSet[id]; else readSet[id] = 1;
+      localStorage.setItem("ai_learn_read", JSON.stringify(readSet));
+      renderStats(); renderDaily();
+    });
+  });
+
+  box.querySelectorAll(".q-opt").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var id = btn.dataset.qi;
+      if(quizSet[id]) return;
+      var q = QUIZ[id];
+      if(!q) return;
+      var pick = parseInt(btn.dataset.oi, 10);
+      quizSet[id] = { p: pick, ok: pick === q.a ? 1 : 0, ts: Date.now() };
+      localStorage.setItem("ai_learn_quiz", JSON.stringify(quizSet));
+      openSet[id] = 1;
+      renderDaily(); renderDiag();
+    });
+  });
+
+  box.querySelectorAll(".q-again").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var id = btn.dataset.again;
+      delete quizSet[id];
+      localStorage.setItem("ai_learn_quiz", JSON.stringify(quizSet));
+      openSet[id] = 1;
+      renderDaily(); renderDiag();
+    });
+  });
+}
+
+renderPlans(); renderTimeline(); renderChips(); renderDaily(); renderStats(); renderMainline(); renderDiag();
+</script>
+</body>
+</html>
