@@ -209,6 +209,18 @@
   .q-fb b{color:var(--ink)}
   .q-again{background:none;border:0;color:var(--ink-3);font-size:11px;cursor:pointer;padding:0;margin-left:6px;text-decoration:underline;font-family:inherit}
 
+  /* ---------- 当日自测区（读完再答） ---------- */
+  .jumpqz{font-size:10px;font-weight:800;color:var(--indigo);background:var(--indigo-soft);border-radius:20px;padding:2px 8px;text-decoration:none;white-space:nowrap}
+  .qz-zone{margin:6px 0 10px;background:linear-gradient(180deg,#fafbff,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 14px 6px;box-shadow:var(--shadow)}
+  .qz-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .qz-h1{font-size:13.5px;font-weight:900;color:var(--ink)}
+  .qz-h2{flex:1 1 100%;order:3;font-size:11px;color:var(--ink-3);line-height:1.55}
+  .qz-pg{margin-left:auto;font-size:11px;font-weight:800;color:var(--indigo);background:var(--indigo-soft);border-radius:20px;padding:2px 9px;white-space:nowrap}
+  .qz-item{padding:13px 0;border-bottom:1px dashed #eef0f6}
+  .qz-item:last-of-type{border-bottom:0}
+  .q-no{display:inline-block;font-size:10px;font-weight:900;color:var(--ink-3);background:#f1f2f8;border-radius:5px;padding:1.5px 6px;margin-right:6px;vertical-align:1px}
+  .qz-tip{font-size:11px;color:var(--ink-3);text-align:center;padding:8px 0 12px;line-height:1.6}
+
   /* ---------- 诊断面板 ---------- */
   .diag{margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
   .diag h3{margin:0 0 3px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
@@ -1003,7 +1015,7 @@ try { quizSet = JSON.parse(localStorage.getItem("ai_learn_quiz") || "{}") || {};
 var filterLv = "全部";
 var openSet = {};
 
-function renderQuiz(id, p){
+function renderQuiz(id, p, no){
   var q = QUIZ[id] || (p && p.q);
   if(!q) return "";
   var rec = quizSet[id];
@@ -1022,7 +1034,7 @@ function renderQuiz(id, p){
       + '<button class="q-again" data-again="'+id+'">重做这题</button></div>'
     : '<div class="q-fb"></div>';
   return '<div class="quiz">'
-    + '<div class="q-t"><span class="q-tag">自测</span>'+q.s+'</div>'
+    + '<div class="q-t">' + (no ? '<span class="q-no">第 '+no+' 题</span>' : '') + '<span class="q-tag">自测</span>'+q.s+'</div>'
     + '<div class="q-opts">'+opts+'</div>'
     + fb + '</div>';
 }
@@ -1161,7 +1173,7 @@ function renderDaily(){
     if(!items.length) return;
     html += '<div class="day">'
       + '<div class="day-head"><span class="d">'+b.date+'</span><span class="b">第 '+b.batch+' 期</span>'
-      + '<span class="line"></span><span class="n">'+items.length+' 条</span></div>';
+      + '<span class="line"></span><span class="n">'+items.length+' 条</span><a class="jumpqz" href="#qz'+b.batch+'">自测 ↓</a></div>';
     items.forEach(function(x){
       var p = x.p, isRead = !!readSet[x.id];
       html += '<article class="pt-card'+(isRead?' read':'')+(openSet[x.id]?' open':'')+'" data-id="'+x.id+'">'
@@ -1177,12 +1189,23 @@ function renderDaily(){
         + '</div>'
         + '<div class="pt-more">'
         +   '<div class="how">'+p.how+'</div>'
-        +   renderQuiz(x.id, p)
         +   '<div class="src"><span>来源</span><a href="'+p.src+'" target="_blank" rel="noopener">'+p.srcN+' ↗</a></div>'
         +   '<button class="readbtn" data-read="'+x.id+'">'+(isRead?'✓ 已读':'标记已读')+'</button>'
         + '</div>'
         + '</article>';
     });
+    var ans = items.filter(function(x){ return !!quizSet[x.id]; }).length;
+    html += '<section class="qz-zone" id="qz'+b.batch+'">'
+      + '<div class="qz-head">'
+      +   '<div class="qz-h1">第 '+b.batch+' 期自测 · '+items.length+' 题</div>'
+      +   '<div class="qz-pg">已答 '+ans+' / '+items.length+'</div>'
+      +   '<div class="qz-h2">上面 '+items.length+' 条读完再来这里，一题一题独立作答；答错不用怕，诊断面板靠它调下一期配比。</div>'
+      + '</div>';
+    items.forEach(function(x, k){
+      html += '<div class="qz-item">' + renderQuiz(x.id, x.p, k+1) + '</div>';
+    });
+    html += '<div class="qz-tip">全部答完，点右上「复制诊断摘要」发我，下一期按各阶段正确率调权重</div>'
+      + '</section>';
     html += '</div>';
   });
   box.innerHTML = html;
