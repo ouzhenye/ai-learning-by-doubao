@@ -2,8 +2,8 @@
 
 从「会用 AI」到「做出东西」的个人学习路线与每日知识点页面。
 
-**仓库地址**：https://github.com/ouzhenye/ai-learning-doubao  
-**在线页面**：https://ouzhenye.github.io/ai-learning-doubao/
+**仓库地址**：https://github.com/ouzhenye/ai-learning-by-doubao  
+**在线页面**：https://ouzhenye.github.io/ai-learning-by-doubao/
 
 > **来自 Doubao**：本仓库的页面设计、内容组织与自动化更新，由 **Doubao（豆包）工作模式**生成并维护。
 
