@@ -220,6 +220,11 @@
   .qz-item:last-of-type{border-bottom:0}
   .q-no{display:inline-block;font-size:10px;font-weight:900;color:var(--ink-3);background:#f1f2f8;border-radius:5px;padding:1.5px 6px;margin-right:6px;vertical-align:1px}
   .qz-tip{font-size:11px;color:var(--ink-3);text-align:center;padding:8px 0 12px;line-height:1.6}
+  .qz-tip .qsub{display:inline-block;margin:0 6px;padding:5px 13px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:11.5px;cursor:pointer;vertical-align:middle;font-family:inherit}
+  .qz-tip .qsub:active{opacity:.8}
+  .qz-tip .qsub-st{display:inline-block;font-size:11px;color:var(--ink-3)}
+  .qz-tip .qsub-st.ok{color:#128a5b}
+  .qz-tip .qsub-st.bad{color:#c0392b}
 
   /* ---------- 诊断面板 ---------- */
   .diag{margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -1172,6 +1177,95 @@ try { quizSet = JSON.parse(localStorage.getItem("ai_learn_quiz") || "{}") || {};
 var filterLv = "全部";
 var openSet = {};
 
+/* =========================================================
+   作答回传：点提交 → 直接送到 Doubao 的收件箱（ntfy 频道）
+   ========================================================= */
+var MAIL = {
+  topic: "ai-learn-doubao-ef643096bc",
+  endpoints: [
+    "https://ntfy.mzte.de/ai-learn-doubao-ef643096bc",
+    "https://ntfy.sh/ai-learn-doubao-ef643096bc"
+  ]
+};
+var submitState = {};
+try { submitState = JSON.parse(localStorage.getItem("ai_learn_submit") || "{}") || {}; } catch(e){ submitState = {}; }
+
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+function nowStr(){ var d = new Date(); return todayStr() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+
+function collectAnswers(){
+  var s = quizStats(), by = {}, items = [];
+  STAGES_A.forEach(function(st){
+    var d = s.by[st.k];
+    if(d && d.a) by[st.k] = d.c + "/" + d.a;
+  });
+  allPoints().forEach(function(x){
+    var rec = quizSet[x.id];
+    if(!rec) return;
+    items.push({ i:x.id, s:(x.p && x.p.st) || "A1", b:x.b.batch, p:rec.p, ok:rec.ok ? 1 : 0 });
+  });
+  return { v:1, kind:"ai-learn-answers", plan:"A", date:todayStr(), ts:nowStr(),
+    answered:s.answered, correct:s.correct, total:s.total,
+    byStage:by, wrong:s.wrong, items:items };
+}
+
+function setPushUI(text, kind){
+  var els = document.querySelectorAll(".qsub-st");
+  for(var i = 0; i < els.length; i++){
+    els[i].textContent = text;
+    els[i].className = "qsub-st" + (kind ? " " + kind : "");
+  }
+}
+
+function pushAnswers(manual){
+  var payload = collectAnswers();
+  if(!payload.answered){ setPushUI("还没有作答，先答一题", "bad"); return; }
+  var body = JSON.stringify(payload);
+  setPushUI("正在提交…", "");
+  var eps = MAIL.endpoints.slice(0), lastErr = "网络";
+
+  function done(){
+    submitState = { ts: nowStr(), answered: payload.answered, correct: payload.correct, ok: 1 };
+    localStorage.setItem("ai_learn_submit", JSON.stringify(submitState));
+    setPushUI("已提交 " + nowStr().slice(11) + " ✓ " + payload.answered + "/" + payload.total, "ok");
+    var b = document.getElementById("dPush");
+    if(b){ b.textContent = "已提交 ✓"; setTimeout(function(){ b.textContent = "提交给 Doubao"; }, 1600); }
+  }
+
+  function fail(){
+    setPushUI("提交失败（" + lastErr + "），可点「复制诊断摘要」发我", "bad");
+    if(manual){
+      var o = document.getElementById("dOut");
+      if(o){ o.textContent = body; o.classList.add("show"); }
+    }
+  }
+
+  function attempt(){
+    if(!eps.length){ fail(); return; }
+    var url = eps.shift();
+    fetch(url, {
+      method: "POST",
+      cache: "no-cache",
+      headers: { "Content-Type": "application/json", "Title": "ai-learn answers " + payload.date },
+      body: body
+    }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      done();
+    }).catch(function(err){
+      lastErr = (err && err.message) || "网络";
+      attempt();
+    });
+  }
+  attempt();
+}
+
+var pushTimer = null;
+function schedulePush(){
+  if(pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(function(){ pushTimer = null; pushAnswers(false); }, 5000);
+}
+
 function renderQuiz(id, p, no){
   var q = QUIZ[id] || (p && p.q);
   if(!q) return "";
@@ -1252,11 +1346,12 @@ function renderDiag(){
       + '。低于 60% 的阶段标红，之后每晚的 10 条会加权重出该阶段的坑。</div>'
     + '<div class="d-grid">' + cells + '</div>'
     + '<div class="d-act">'
-    +   '<button class="primary" id="dCopy">复制诊断摘要</button>'
+    +   '<button class="primary" id="dPush">提交给 Doubao</button>'
+    +   '<button id="dCopy">复制诊断摘要</button>'
     +   '<button id="dClear">清空答题记录</button>'
     + '</div>'
     + '<div class="d-out" id="dOut"></div>'
-    + '<div class="d-tip">答题记录存在本机浏览器。把摘要复制发我，我会写进学习记录；每晚生成前会先看它——弱项阶段优先出题、已掌握的主题降权。</div>';
+    + '<div class="d-tip">点「提交给 Doubao」＝把完整作答直接送进我的收件箱，不用再手动复制。答完一题后也会自动静默同步一次，忘点提交也不会丢。</div>';
 
   document.getElementById("dClear").addEventListener("click", function(){
     if(!window.confirm("清空本机全部答题记录？")) return;
@@ -1279,6 +1374,8 @@ function renderDiag(){
       btn.textContent = "已生成，长按复制";
     }
   });
+  document.getElementById("dPush").addEventListener("click", function(){ pushAnswers(true); });
+  if(submitState.ts) setPushUI("上次提交 " + submitState.ts.slice(11) + " ✓", "ok");
 }
 
 function allPoints(){
@@ -1361,7 +1458,7 @@ function renderDaily(){
     items.forEach(function(x, k){
       html += '<div class="qz-item">' + renderQuiz(x.id, x.p, k+1) + '</div>';
     });
-    html += '<div class="qz-tip">全部答完，点右上「复制诊断摘要」发我，下一期按各阶段正确率调权重</div>'
+    html += '<div class="qz-tip">读完再答。全部答完点 <button class="qsub" data-sub="1">提交给 Doubao</button><span class="qsub-st">未提交</span>，下一期按各阶段正确率调权重</div>'
       + '</section>';
     html += '</div>';
   });
@@ -1398,7 +1495,7 @@ function renderDaily(){
       quizSet[id] = { p: pick, ok: pick === q.a ? 1 : 0, ts: Date.now() };
       localStorage.setItem("ai_learn_quiz", JSON.stringify(quizSet));
       openSet[id] = 1;
-      renderDaily(); renderDiag();
+      renderDaily(); renderDiag(); schedulePush();
     });
   });
 
@@ -1409,12 +1506,26 @@ function renderDaily(){
       delete quizSet[id];
       localStorage.setItem("ai_learn_quiz", JSON.stringify(quizSet));
       openSet[id] = 1;
-      renderDaily(); renderDiag();
+      renderDaily(); renderDiag(); schedulePush();
     });
   });
+  box.querySelectorAll(".qsub").forEach(function(btn){
+    btn.addEventListener("click", function(e){ e.stopPropagation(); pushAnswers(true); });
+  });
+  if(submitState.ts) setPushUI("上次提交 " + submitState.ts.slice(11) + " ✓", "ok");
 }
 
 renderPlans(); renderTimeline(); renderChips(); renderDaily(); renderStats(); renderMainline(); renderDiag();
+
+/* 打开页面：显示上次提交状态；距上次提交超过 6 小时则静默补同步一次（收件箱消息约 12 小时过期） */
+(function(){
+  if(!submitState.ts) return;
+  var last = Date.parse(submitState.ts.replace(/-/g, "/"));
+  var s = quizStats();
+  if(s.answered && (!last || Date.now() - last > 6 * 3600 * 1000)){
+    setTimeout(function(){ pushAnswers(false); }, 1200);
+  }
+})();
 </script>
 </body>
 </html>
