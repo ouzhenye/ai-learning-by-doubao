@@ -123,7 +123,7 @@
   .res a:hover{border-color:var(--indigo);color:var(--indigo);text-decoration:none}
 
   /* ---------- 每日知识点 ---------- */
-  .daily-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .daily-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:12px}
   .daily-bar .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .daily-bar .txt{font-size:12.5px;color:var(--ink-2)}
   .bar{flex:1;min-width:120px;height:7px;border-radius:99px;background:#eef0f5;overflow:hidden}
@@ -255,6 +255,80 @@
   footer b{color:var(--ink-2)}
   .env{font-size:11px;color:#b0b5bf}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  #daily{padding-top:14px}
+  #daily .sec-head{margin-bottom:10px}
+
+  /* ---------- 2027-01-02 排版优化：今日优先 ---------- */
+  .hero-mini{padding:12px 0 2px}
+  .hero-mini:before{height:200px;opacity:.7}
+  .hero-mini h1{font-size:20px;margin:0 0 6px;line-height:1.3;letter-spacing:-.3px}
+  .hero-mini .eyebrow{margin-bottom:6px;font-size:10.5px}
+  .hero-mini .lede{display:none}
+  .hero-mini .stats{margin:0;gap:7px}
+  .hero-mini .stats{gap:0;margin:8px 0 0;align-items:baseline}
+  .hero-mini .stat{padding:0;min-width:0;border:0;background:none;border-radius:0;box-shadow:none;
+    display:inline-flex;align-items:baseline;gap:4px}
+  .hero-mini .stat + .stat:before{content:"·";color:#c6cad3;margin:0 7px;font-weight:700}
+  .hero-mini .stat b{font-size:15px;display:inline;letter-spacing:-.2px}
+  .hero-mini .stat span{font-size:10.5px}
+  .today-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);margin-bottom:9px}
+  .today-meta .tb{font-weight:900;color:#fff;background:var(--ink);border-radius:5px;padding:2px 7px;font-size:10.5px}
+  .today-meta .dot{color:#c6cad3}
+  .today-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .today-acts a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;
+    border-radius:10px;padding:8px 13px;border:1px solid var(--line);background:#fff;color:var(--ink-2);box-shadow:var(--shadow)}
+  .today-acts a:hover{text-decoration:none;border-color:var(--indigo);color:var(--indigo)}
+  .today-acts a.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .today-acts a.primary:hover{background:#2b2f36;color:#fff}
+  .stages-mini{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;align-items:center}
+  .stages-mini u{margin-right:6px}
+  .stages-mini s{text-decoration:none;font-size:10px;font-weight:800;color:var(--cyan);background:var(--cyan-soft);border-radius:5px;padding:1.5px 6px}
+  .stages-mini u{text-decoration:none;font-size:10px;font-weight:800;color:var(--ink-3)}
+
+  /* 往期折叠 */
+  .day.fold > .pt-card,.day.fold > .qz-zone{display:none}
+  .day.fold .jumpqz{display:none}
+  .day-head.foldable{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+  .day-head.foldable .line{opacity:.5}
+  .day-head .fd{margin-left:8px;font-size:10.5px;font-weight:800;color:var(--indigo);
+    background:var(--indigo-soft);border-radius:20px;padding:2px 9px;white-space:nowrap}
+  .day-head.foldable:hover{border-color:#d9dce7}
+  .past-cols{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px;
+    padding-top:11px;border-top:1px dashed #e8ebf2;font-size:11.5px;color:var(--ink-3)}
+  .past-cols button{font-family:inherit;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--ink-2);
+    background:#f2f3f8;border:1px solid transparent;border-radius:99px;padding:4px 11px}
+  .past-cols button:hover{background:#e9ebf3}
+
+  /* 路线折叠 */
+  #dailyList > .day:first-child{margin-top:2px}
+  details.foldsec{margin:26px 0 4px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  details.foldsec > summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:13px;font-weight:900;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  details.foldsec > summary::-webkit-details-marker{display:none}
+  details.foldsec > summary:before{content:"▸";color:var(--ink-3);font-size:11px}
+  details.foldsec[open] > summary:before{content:"▾"}
+  details.foldsec > summary s{text-decoration:none;font-size:10.5px;font-weight:500;color:var(--ink-3)}
+  details.foldsec > summary em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;
+    color:var(--indigo);background:var(--indigo-soft);border-radius:20px;padding:2px 9px}
+  details.foldsec[open] > summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+  details.foldsec .fold-in{padding:0 16px 4px}
+  details.foldsec section{padding:0}
+  details.foldsec .mainline{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fafbfd}
+  details.foldsec .sec-head{display:none}
+
+  /* 底部悬浮操作条 */
+  .actbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:6px;justify-content:center;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(246,247,251,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-top:1px solid rgba(231,233,239,.95)}
+  .actbar a,.actbar button{flex:1 1 0;max-width:190px;text-align:center;font-family:inherit;font-size:12px;font-weight:800;
+    padding:9px 6px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;text-decoration:none}
+  .actbar a:hover{text-decoration:none;border-color:var(--indigo);color:var(--indigo)}
+  .actbar button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .actbar em{font-style:normal;opacity:.65;font-weight:700;font-size:11px}
+  body{padding-bottom:62px}
 </style>
 </head>
 <body>
@@ -263,40 +337,36 @@
   <div class="nav-in">
     <div class="brand"><i></i>AI 学习成长页</div>
     <nav class="nav-links">
-      <a href="#plan">路线</a>
-      <a href="#daily">每日知识点</a>
+      <a href="#today">今日</a>
+      <a href="#daily" id="navQuiz">自测</a>
+      <a href="#planFold" data-open="planFold">路线</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="hero">
+  <div class="hero hero-mini" id="today">
     <div class="hero-in">
-      <div class="eyebrow">Learning Roadmap · 2026</div>
-      <h1>从「会用 AI」到<em>「做出东西」</em></h1>
-      <p class="lede">主线已定为 <b>方案A · 应用先行</b>：22 周、六个阶段，每日 10 条知识点按 A1→A6 的顺序推进，每晚 23:00 自动追加并比对历史记录去重。你只需要每天挑一条用掉。</p>
+      <div class="today-meta"><span class="tb" id="h-batch">第 — 期</span><span id="h-date">—</span><span class="dot">·</span><span id="h-week">第 1 / 22 周</span><span class="dot">·</span><span id="h-stage">A1 建立地图</span></div>
+      <h1>今天 10 条，<em>挑一条用掉</em></h1>
       <div class="stats">
         <div class="stat accent"><b id="s-batch">0</b><span>已更新期数</span></div>
-        <div class="stat"><b id="s-points">0</b><span>知识点总数</span></div>
+        <div class="stat"><b id="s-points">0</b><span>知识点</span></div>
         <div class="stat"><b id="s-read">0</b><span>我已读</span></div>
         <div class="stat"><b id="s-acc">—</b><span>自测正确率</span></div>
       </div>
+      <div class="today-acts">
+        <a class="primary" href="#todayList">今日知识点 ↓</a>
+        <a id="goQuiz" href="#dailyList">去作答 ↓</a>
+        <a href="#planFold" data-open="planFold">路线与进度</a>
+      </div>
+      <div class="stages-mini" id="h-stages"></div>
     </div>
   </div>
 
-  <!-- ================= 路线 ================= -->
-  <section id="plan">
-    <div class="sec-head"><span class="sec-num">01</span><h2>你的路线：方案 A</h2><p>B / C 保留为参考，随时可看</p></div>
-
-    <div class="plans" id="plans" role="tablist"></div>
-
-    <div class="plan-summary" id="planSummary"></div>
-    <div class="timeline" id="timeline"></div>
-  </section>
-
   <!-- ================= 每日知识点 ================= -->
   <section id="daily">
-    <div class="sec-head"><span class="sec-num">02</span><h2>每日 10 条知识点</h2><p>每晚 23:00 自动追加 · 自动去重</p></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>今日知识点与自测</h2><p>先读完，再统一作答</p></div>
 
     <div class="daily-bar">
       <div class="row">
@@ -304,22 +374,42 @@
         <div class="bar"><i id="d-bar"></i></div>
       </div>
       <div class="chips" id="chips"></div>
-      <div class="mainline" id="mainline"></div>
+      <div class="past-cols" id="pastCtl"></div>
     </div>
 
-    <div class="diag" id="diag"></div>
-
+    <span id="todayList"></span>
     <div id="dailyList"></div>
+
+    <div class="diag" id="diag"></div>
   </section>
+
+  <!-- ================= 路线（默认收起，放到底部） ================= -->
+  <details class="foldsec" id="planFold">
+    <summary>学习路线与阶段<s>三个方案可切换 · 六阶段时间轴</s><em id="fold-week">第 1 / 22 周 · A1</em></summary>
+    <div class="fold-in">
+      <div class="mainline" id="mainline"></div>
+      <section id="plan">
+        <div class="plans" id="plans" role="tablist"></div>
+        <div class="plan-summary" id="planSummary"></div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </div>
+  </details>
 
   <footer>
     <p><b>更新机制</b>：每晚 23:00 自动生成 10 条知识点，写入页面顶部（最新在上），并同步登记到学习记录文件；生成前会比对全部历史条目与最近 7 天主题，重复主题会自动跳过。点开卡片可看「怎么用」和可核实的原始来源。</p>
     <p><b>去重口径</b>：标题主题、核心知识点、来源链接三者任一命中即视为重复。</p>
     <p><b>自测</b>：每条知识点配 1 道单选题，点一下即时判对错并给解析；答题记录存在本机，诊断面板按阶段统计正确率，低于 60% 会标红。</p>
     <p><b>进度</b>：点「标记已读」与答题记录都存在本机浏览器，换设备不同步；把「诊断摘要」复制发我，会写进学习记录并影响后续生成。</p>
-    <p class="env">由 Doubao 生成与维护 · 学习内容每晚 23:00 自动扩充 · 当前版本：第 1 期</p>
+    <p class="env">由 Doubao 生成与维护 · 学习内容每晚 23:00 自动扩充 · 当前版本：<span id="f-ver">第 1 期</span></p>
     <p class="env">来源标注：本页由 Doubao（豆包）设计并生成，内容与自动化任务均来自 Doubao 工作模式。</p>
   </footer>
+</div>
+
+<div class="actbar">
+  <a href="#today">↑ 今日</a>
+  <button id="abQuiz">自测 ↓ <em id="abPct">0 / 0</em></button>
+  <button class="primary" id="abSub">提交作答</button>
 </div>
 
 <script>
@@ -1647,6 +1737,8 @@ var quizSet = {};
 try { quizSet = JSON.parse(localStorage.getItem("ai_learn_quiz") || "{}") || {}; } catch(e){ quizSet = {}; }
 var filterLv = "全部";
 var openSet = {};
+var openBatch = {};   /* 往期批次展开状态：默认全部收起 */
+var pastAllOpen = false;
 
 /* =========================================================
    作答回传：点提交 → 直接送到 Doubao 的收件箱（ntfy 频道）
@@ -1847,6 +1939,8 @@ function renderDiag(){
   });
   document.getElementById("dPush").addEventListener("click", function(){ pushAnswers(true); });
   if(submitState.ts) setPushUI("上次提交 " + submitState.ts.slice(11) + " ✓", "ok");
+  var ab = document.getElementById("abPct");
+  if(ab) ab.textContent = s.answered + " / " + s.total;
 }
 
 function allPoints(){
@@ -1870,6 +1964,7 @@ function renderStats(){
   document.getElementById("d-count").textContent = pts.length;
   document.getElementById("d-read").textContent = read;
   document.getElementById("d-bar").style.width = pts.length ? (read/pts.length*100).toFixed(1)+"%" : "0%";
+  renderHero(); renderPastCtl();
 }
 
 function renderChips(){
@@ -1885,6 +1980,50 @@ function renderChips(){
   });
 }
 
+function renderHero(){
+  var latest = DAILY_BATCHES[0], cur = stageNow(), w = weekNow();
+  var set = function(id, tx){ var el = document.getElementById(id); if(el) el.textContent = tx; };
+  if(latest){
+    set("h-batch", "第 " + latest.batch + " 期");
+    set("h-date", latest.date);
+  }
+  set("h-week", "第 " + w + " / 22 周");
+  set("h-stage", cur.k + " " + cur.n);
+  set("fold-week", "第 " + w + " / 22 周 · " + cur.k);
+  set("f-ver", latest ? "第 " + latest.batch + " 期" : "第 1 期");
+  if(latest) set("d-latest", latest.date + " · 第 " + latest.batch + " 期");
+
+  var gq = document.getElementById("goQuiz");
+  if(gq && latest) gq.href = "#qz" + latest.batch;
+  var nq = document.getElementById("navQuiz");
+  if(nq && latest) nq.href = "#qz" + latest.batch;
+
+  var box = document.getElementById("h-stages");
+  if(box && latest){
+    var cnt = {};
+    latest.points.forEach(function(p){ if(p.st) cnt[p.st] = (cnt[p.st] || 0) + 1; });
+    var mini = STAGES_A.filter(function(s){ return cnt[s.k]; })
+      .map(function(s){ return '<s title="'+s.n+'">'+s.k+' × '+cnt[s.k]+'</s>'; }).join("");
+    box.innerHTML = '<u>今日配比</u>' + mini;
+  }
+}
+
+function renderPastCtl(){
+  var box = document.getElementById("pastCtl");
+  if(!box) return;
+  var old = DAILY_BATCHES.length - 1;
+  if(old <= 0){ box.innerHTML = ""; return; }
+  box.innerHTML = '<span>往期 ' + old + ' 期默认收起，只留最新一期展开</span>'
+    + '<button id="pastAll">' + (pastAllOpen ? "全部收起" : "全部展开") + '</button>';
+  var btn = document.getElementById("pastAll");
+  if(btn) btn.addEventListener("click", function(){
+    pastAllOpen = !pastAllOpen;
+    openBatch = {};
+    if(pastAllOpen) DAILY_BATCHES.forEach(function(b, i){ if(i > 0) openBatch[b.batch] = 1; });
+    renderPastCtl(); renderDaily();
+  });
+}
+
 function renderDaily(){
   var box = document.getElementById("dailyList");
   if(!DAILY_BATCHES.length){
@@ -1892,13 +2031,21 @@ function renderDaily(){
     return;
   }
   var html = "";
-  DAILY_BATCHES.forEach(function(b){
+  DAILY_BATCHES.forEach(function(b, bi){
     var items = b.points.map(function(p,i){ return {p:p, i:i, id:b.date+"#"+b.batch+"#"+i}; })
       .filter(function(x){ return filterLv==="全部" || x.p.lv===filterLv; });
     if(!items.length) return;
-    html += '<div class="day">'
-      + '<div class="day-head"><span class="d">'+b.date+'</span><span class="b">第 '+b.batch+' 期</span>'
-      + '<span class="line"></span><span class="n">'+items.length+' 条</span><a class="jumpqz" href="#qz'+b.batch+'">自测 ↓</a></div>';
+    var ans = items.filter(function(x){ return !!quizSet[x.id]; }).length;
+    var fold = bi > 0 && !openBatch[b.batch];
+    html += '<div class="day'+(fold?' fold':'')+'" data-batch="'+b.batch+'">'
+      + '<div class="day-head'+(bi>0?' foldable':'')+'">'
+      +   '<span class="d">'+b.date+'</span>'
+      +   '<span class="b">'+(bi===0?'最新 · 第 '+b.batch+' 期':'第 '+b.batch+' 期')+'</span>'
+      +   '<span class="line"></span>'
+      +   '<span class="n">'+items.length+' 条 · 已答 '+ans+'/'+items.length+'</span>'
+      +   (bi>0 ? '<span class="fd">'+(fold?'展开 ▾':'收起 ▴')+'</span>' : '')
+      +   (fold ? '' : '<a class="jumpqz" href="#qz'+b.batch+'">自测 ↓</a>')
+      + '</div>';
     items.forEach(function(x){
       var p = x.p, isRead = !!readSet[x.id];
       html += '<article class="pt-card'+(isRead?' read':'')+(openSet[x.id]?' open':'')+'" data-id="'+x.id+'">'
@@ -1919,7 +2066,6 @@ function renderDaily(){
         + '</div>'
         + '</article>';
     });
-    var ans = items.filter(function(x){ return !!quizSet[x.id]; }).length;
     html += '<section class="qz-zone" id="qz'+b.batch+'">'
       + '<div class="qz-head">'
       +   '<div class="qz-h1">第 '+b.batch+' 期自测 · '+items.length+' 题</div>'
@@ -1940,6 +2086,22 @@ function renderDaily(){
       var card = el.parentElement, id = card.dataset.id;
       card.classList.toggle("open");
       if(card.classList.contains("open")) openSet[id] = 1; else delete openSet[id];
+    });
+  });
+  box.querySelectorAll(".day-head.foldable").forEach(function(hd){
+    hd.addEventListener("click", function(e){
+      if(e.target && e.target.closest && e.target.closest("a")) return;
+      var day = hd.parentElement, b = day.dataset.batch;
+      if(day.classList.contains("fold")){ day.classList.remove("fold"); openBatch[b] = 1; }
+      else { day.classList.add("fold"); delete openBatch[b]; }
+      var fd = hd.querySelector(".fd");
+      if(fd) fd.textContent = day.classList.contains("fold") ? "展开 ▾" : "收起 ▴";
+      var jq = hd.querySelector(".jumpqz");
+      if(day.classList.contains("fold") && jq) jq.parentNode.removeChild(jq);
+      else if(!day.classList.contains("fold") && !jq){
+        var a = document.createElement("a"); a.className = "jumpqz"; a.href = "#qz" + b; a.textContent = "自测 ↓";
+        hd.appendChild(a);
+      }
     });
   });
   box.querySelectorAll(".readbtn").forEach(function(btn){
@@ -1987,6 +2149,33 @@ function renderDaily(){
 }
 
 renderPlans(); renderTimeline(); renderChips(); renderDaily(); renderStats(); renderMainline(); renderDiag();
+
+/* =========================================================
+   今日优先：底部操作条 + 路线折叠联动
+   ========================================================= */
+(function(){
+  var abQ = document.getElementById("abQuiz");
+  if(abQ) abQ.addEventListener("click", function(){
+    var latest = DAILY_BATCHES[0];
+    var t = latest ? document.getElementById("qz" + latest.batch) : null;
+    if(t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  var abS = document.getElementById("abSub");
+  if(abS) abS.addEventListener("click", function(){ pushAnswers(true); });
+
+  /* 点「路线」链接时自动展开折叠区 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open="planFold"]'), function(a){
+    a.addEventListener("click", function(){
+      var d = document.getElementById("planFold");
+      if(d) d.open = true;
+    });
+  });
+  /* 直接带 #plan / #planFold 打开链接时也展开 */
+  if(/(plan|planFold)$/.test(location.hash)){
+    var d = document.getElementById("planFold"); if(d) d.open = true;
+    var s = document.getElementById("plan"); if(s) s.scrollIntoView({ block: "start" });
+  }
+})();
 
 /* 打开页面：显示上次提交状态；距上次提交超过 6 小时则静默补同步一次（收件箱消息约 12 小时过期） */
 (function(){
