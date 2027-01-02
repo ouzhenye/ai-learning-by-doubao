@@ -1745,9 +1745,12 @@ var pastAllOpen = false;
    ========================================================= */
 var MAIL = {
   topic: "ai-learn-doubao-ef643096bc",
+  /* 2027-01-02 排查：ntfy.mzte.de 全网 502（含 /v1/health）；ntfy.sh 对带 Origin 的浏览器发布固定 403
+     （{"code":40399,"error":"blocked","origin":"ntlb"}），只有 CLI 能发。改用公共实例 ntfy.envs.net：
+     预检返回 access-control-allow-origin:* / allow-headers:*，POST 200，实测可回读。 */
   endpoints: [
-    "https://ntfy.mzte.de/ai-learn-doubao-ef643096bc",
-    "https://ntfy.sh/ai-learn-doubao-ef643096bc"
+    "https://ntfy.envs.net/ai-learn-doubao-ef643096bc",
+    "https://ntfy.mzte.de/ai-learn-doubao-ef643096bc"
   ]
 };
 var submitState = {};
@@ -1797,11 +1800,9 @@ function pushAnswers(manual){
   }
 
   function fail(){
-    setPushUI("提交失败（" + lastErr + "），可点「复制诊断摘要」发我", "bad");
-    if(manual){
-      var o = document.getElementById("dOut");
-      if(o){ o.textContent = body; o.classList.add("show"); }
-    }
+    setPushUI("提交失败（" + lastErr + "）· 已生成摘要，点「复制诊断摘要」发我", "bad");
+    var o = document.getElementById("dOut");
+    if(o){ o.textContent = body; o.classList.add("show"); }
   }
 
   function attempt(){
@@ -1816,7 +1817,7 @@ function pushAnswers(manual){
       if(!r.ok) throw new Error("HTTP " + r.status);
       done();
     }).catch(function(err){
-      lastErr = (err && err.message) || "网络";
+      lastErr = (err && err.message) || "Failed to fetch";
       attempt();
     });
   }
